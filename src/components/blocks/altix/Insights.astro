@@ -1,11 +1,14 @@
 ---
-/**
- * "Latest insights" block — fetches the newest published posts itself so
- * editors only have to place the block. Pages that include it should also
- * add the posts collection to their cache tags (see index.astro).
- */
 import { getEmDashCollection } from "emdash";
 import Insights from "../../sections/Insights.astro";
+
+interface Props {
+	node?: {
+		title?: string;
+	};
+}
+
+const { node } = Astro.props;
 
 const { entries } = await getEmDashCollection("posts", {
 	status: "published",
@@ -14,4 +17,4 @@ const { entries } = await getEmDashCollection("posts", {
 });
 ---
 
-<Insights posts={entries || []} />
+<Insights posts={entries || []} title={node?.title} />

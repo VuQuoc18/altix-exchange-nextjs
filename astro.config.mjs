@@ -16,6 +16,10 @@ const env = {
 export default defineConfig({
 	site: "https://altix.exchange",
 	output: "server",
+	server: {
+		// Cho phép truy cập qua ngrok (dev & preview)
+		allowedHosts: [".ngrok-free.app", ".ngrok-free.dev", ".ngrok.app", ".ngrok.io"],
+	},
 	adapter: cloudflare(),
 	redirects: {
 		"/en-us": { destination: "/", status: 301 },
@@ -30,6 +34,7 @@ export default defineConfig({
 		"/privacy-policy": { destination: "/privacy", status: 301 },
 		"/terms-of-service": { destination: "/terms", status: 301 },
 		"/posts": { destination: "/insights", status: 301 },
+		"/media-press": { destination: "/newsroom", status: 301 },
 	},
 	image: {
 		layout: "constrained",
@@ -154,10 +159,10 @@ export default defineConfig({
 	fonts: [
 		{
 			provider: fontProviders.google(),
-			name: "Inter",
+			name: "Poppins",
 			cssVariable: "--font-body",
 			weights: [400, 500, 600, 700, 800],
-			fallbacks: ["sans-serif"],
+			fallbacks: ["Arial", "sans-serif"],
 		},
 	],
 	devToolbar: { enabled: false },

@@ -1,67 +1,58 @@
 ---
-import { Sparkles, ShieldAlert, ArrowRight } from "lucide-react";
-
-interface CtaBandData {
-  eyebrow?: string;
-  title?: string;
-  body?: string;
-  button?: string;
-  url?: string;
-}
-
 interface Props {
-  data?: CtaBandData;
-  fields?: {
-    eyebrow?: Record<string, unknown>;
-    title?: Record<string, unknown>;
-    body?: Record<string, unknown>;
-    button?: Record<string, unknown>;
-  };
+	data?: {
+		eyebrow?: string;
+		title?: string;
+		body?: string;
+		button?: string;
+		url?: string;
+		secondaryButton?: string;
+		secondaryUrl?: string;
+	};
+	fields?: Record<string, any>;
 }
 
-const { data, fields } = Astro.props;
+const { data = {} } = Astro.props;
 
-const eyebrow = data?.eyebrow ?? "Start here";
-const title = data?.title ?? "Start with a structured initial review.";
-const body = data?.body ?? "Do not send privileged or highly sensitive evidence through the initial contact form. ALTIX will provide secure upload instructions if further materials are required.";
-const button = data?.button ?? "Submit a case";
-const href = data?.url?.trim() || "https://platform.altix.exchange/";
-const isExternal = /^https?:\/\//.test(href);
+const title = data.title || "Start with a structured initial review.";
+const body =
+	data.body ||
+	"Do not send privileged or highly sensitive evidence through the initial contact form. ALTIX will provide secure upload instructions if further materials are required.";
+const buttonLabel = data.button || "Submit a Matter →";
+const buttonUrl = data.url || "/submit-a-matter";
+const secondaryLabel = data.secondaryButton !== undefined ? data.secondaryButton : "Browse Platform →";
+const secondaryUrl = data.secondaryUrl || "https://platform.altix.exchange/";
+
+const isExternal = (url: string) => /^https?:\/\//i.test(url);
 ---
 
-<section class="cta-band">
-  {/* Background Cyber Grid */}
-  <div
-    class="absolute inset-0 opacity-10 pointer-events-none"
-    style={{
-      backgroundImage: `linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px)`,
-      backgroundSize: '40px 40px',
-    }}
-  ></div>
-
-  <div class="container">
-    <div class="space-y-3">
-      <span class="eyebrow eyebrow--light">
-        <Sparkles className="w-3.5 h-3.5" />
-        <span {...fields?.eyebrow}>{eyebrow}</span>
-      </span>
-      <h2 {...fields?.title}>{title}</h2>
-      <p class="flex items-center gap-2">
-        <ShieldAlert className="w-5 h-5 text-red-400 flex-shrink-0" />
-        <span {...fields?.body}>{body}</span>
-      </p>
-    </div>
-
-    <div>
-      <a
-        href={href}
-        target={isExternal ? "_blank" : undefined}
-        rel={isExternal ? "noopener noreferrer" : undefined}
-        class="px-7 py-4 rounded-xl bg-[#e6463a] hover:bg-[#d1372b] text-white font-bold text-base shadow-xl shadow-red-500/30 flex items-center gap-2 transition-all hover:scale-105"
-      >
-        <span {...fields?.button}>{button}</span>
-        <ArrowRight className="w-5 h-5" />
-      </a>
-    </div>
-  </div>
+<section class="final-cta">
+	<div class="container final-cta__inner">
+		<div>
+			<h2>{title}</h2>
+			{body && <p>{body}</p>}
+		</div>
+		<div class="button-row">
+			{buttonLabel && (
+				<a
+					class="button"
+					href={buttonUrl}
+					target={isExternal(buttonUrl) ? "_blank" : undefined}
+					rel={isExternal(buttonUrl) ? "noopener noreferrer" : undefined}
+				>
+					{buttonLabel}
+				</a>
+			)}
+			{secondaryLabel && (
+				<a
+					class="button button--ghost"
+					href={secondaryUrl}
+					target={isExternal(secondaryUrl) ? "_blank" : undefined}
+					rel={isExternal(secondaryUrl) ? "noopener noreferrer" : undefined}
+				>
+					{secondaryLabel}
+				</a>
+			)}
+		</div>
+	</div>
 </section>

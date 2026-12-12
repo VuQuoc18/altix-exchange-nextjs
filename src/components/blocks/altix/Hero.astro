@@ -1,36 +1,174 @@
 ---
-import HeroIsland from "../../react/HeroIsland";
+interface WorkflowCard {
+	icon?: string;
+	title?: string;
+	subtitle?: string;
+}
+
+interface FeatureItem {
+	icon?: string;
+	label?: string;
+}
 
 interface Props {
 	node: {
-		eyebrow?: string;
 		headlineBefore?: string;
 		headlineAccent?: string;
+		subhead?: string;
+		lead?: string;
 		leadStrong?: string;
 		leadRest?: string;
+		heroImage?: string;
+		primaryCtaLabel?: string;
+		primaryCtaUrl?: string;
 		primaryCta?: string;
+		secondaryCtaLabel?: string;
+		secondaryCtaUrl?: string;
 		secondaryCta?: string;
-		badge1?: string;
-		badge2?: string;
-		badge3?: string;
-		disclaimer?: string;
+		tertiaryCtaLabel?: string;
+		tertiaryCtaUrl?: string;
+		workflowCards?: WorkflowCard[];
+		features?: FeatureItem[];
 	};
 }
 
 const { node } = Astro.props;
+
+const headlineBefore = node.headlineBefore || "Litigation finance &";
+const headlineAccent = node.headlineAccent || "global asset recovery";
+const subhead = node.subhead || node.leadStrong || "Preparing qualified legal claims for professional capital.";
+const lead =
+	node.lead ||
+	node.leadRest ||
+	"ALTIX helps claimants and law firms turn complex disputes into funder-ready opportunities through structured case assessment, evidence organization, financial analysis, collectability work, investor materials and ongoing administration.";
+const heroImage = node.heroImage || "/assets/img/hero-team-pure.webp";
+
+const primaryLabel = node.primaryCtaLabel || node.primaryCta || "Submit a Matter →";
+const primaryUrl = node.primaryCtaUrl || "/submit-a-matter";
+const secondaryLabel = node.secondaryCtaLabel || "Request Institutional Access →";
+const secondaryUrl = node.secondaryCtaUrl || "/request-institutional-access";
+const tertiaryLabel = node.tertiaryCtaLabel || "Browse Platform →";
+const tertiaryUrl = node.tertiaryCtaUrl || "https://platform.altix.exchange/";
+
+const defaultWorkflow: WorkflowCard[] = [
+	{ icon: "i-folder", title: "Case Intake", subtitle: "Receive and screen suitable matters" },
+	{ icon: "i-bars", title: "Funding Review", subtitle: "Assess merit, economics and collectability" },
+	{ icon: "i-layers", title: "Recovery Strategy", subtitle: "Structure, coordinate and administer" },
+];
+
+const defaultFeatures: FeatureItem[] = [
+	{ icon: "i-clipboard", label: "Structured\nDiligence" },
+	{ icon: "i-globe", label: "Jurisdiction\nAssessment" },
+	{ icon: "i-search", label: "Forensic\nIntelligence" },
+	{ icon: "i-lock", label: "Secure\nData Rooms" },
+];
+
+const workflowCards =
+	Array.isArray(node.workflowCards) && node.workflowCards.length > 0
+		? node.workflowCards
+		: defaultWorkflow;
+
+const features =
+	Array.isArray(node.features) && node.features.length > 0 ? node.features : defaultFeatures;
+
+const isExternal = (url: string) => /^https?:\/\//i.test(url);
 ---
 
-<HeroIsland
-	client:load
-	eyebrow={node.eyebrow}
-	headlineBefore={node.headlineBefore}
-	headlineAccent={node.headlineAccent}
-	leadStrong={node.leadStrong}
-	leadRest={node.leadRest}
-	primaryCta={node.primaryCta}
-	secondaryCta={node.secondaryCta}
-	badge1={node.badge1}
-	badge2={node.badge2}
-	badge3={node.badge3}
-	disclaimer={node.disclaimer}
-/>
+<section class="home-hero">
+	<div
+		aria-hidden="true"
+		class="home-hero__image"
+		style={
+			heroImage !== "/assets/img/hero-team-pure.webp"
+				? `background-image: linear-gradient(90deg, var(--navy-900) 0%, rgba(23,26,46,.30) 22%, rgba(23,26,46,.04) 60%), url('${heroImage}')`
+				: undefined
+		}
+	/>
+	<div class="container home-hero__inner">
+		<div class="home-hero__copy">
+			<h1>
+				<span>{headlineBefore}</span> {headlineAccent}
+			</h1>
+			{subhead && <p class="home-hero__subhead">{subhead}</p>}
+			{lead && <p class="home-hero__lead">{lead}</p>}
+			<div class="button-row">
+				{primaryLabel && (
+					<a
+						class="button"
+						href={primaryUrl}
+						target={isExternal(primaryUrl) ? "_blank" : undefined}
+						rel={isExternal(primaryUrl) ? "noopener noreferrer" : undefined}
+					>
+						{primaryLabel}
+					</a>
+				)}
+				{secondaryLabel && (
+					<a
+						class="button button--ghost"
+						href={secondaryUrl}
+						target={isExternal(secondaryUrl) ? "_blank" : undefined}
+						rel={isExternal(secondaryUrl) ? "noopener noreferrer" : undefined}
+					>
+						{secondaryLabel}
+					</a>
+				)}
+				{tertiaryLabel && (
+					<a
+						class="button button--ghost"
+						href={tertiaryUrl}
+						target={isExternal(tertiaryUrl) ? "_blank" : undefined}
+						rel={isExternal(tertiaryUrl) ? "noopener noreferrer" : undefined}
+					>
+						{tertiaryLabel}
+					</a>
+				)}
+			</div>
+		</div>
+
+		<div aria-label="ALTIX workflow overview" class="home-hero__workflow">
+			<div class="workflow-stack">
+				{workflowCards.map((card, idx) => {
+					const iconId = card.icon || defaultWorkflow[idx]?.icon || "i-layers";
+					return (
+						<div class="workflow-card">
+							<span class="workflow-card__icon">
+								<svg aria-hidden="true">
+									<use href={`#${iconId}`} />
+								</svg>
+							</span>
+							<div>
+								<strong>{card.title}</strong>
+								{card.subtitle && <small>{card.subtitle}</small>}
+							</div>
+							<span class="arrow" aria-hidden="true">›</span>
+						</div>
+					);
+				})}
+			</div>
+		</div>
+	</div>
+
+	<div class="home-hero__features">
+		<div class="container hero-features">
+			{features.map((feat, idx) => {
+				const iconId = feat.icon || defaultFeatures[idx]?.icon || "i-clipboard";
+				const lines = (feat.label || "").split("\n");
+				return (
+					<div class="hero-feature">
+						<svg aria-hidden="true">
+							<use href={`#${iconId}`} />
+						</svg>
+						<span>
+							{lines.map((line, i) => (
+								<>
+									{line}
+									{i < lines.length - 1 && <br />}
+								</>
+							))}
+						</span>
+					</div>
+				);
+			})}
+		</div>
+	</div>
+</section>

@@ -9,6 +9,7 @@ interface Props {
 		photo?: string;
 		name?: string;
 		role?: string;
+		bio?: string;
 		linkText?: string;
 		linkUrl?: string;
 	};
@@ -25,8 +26,11 @@ const photo = node.photo || "/assets/img/elke-biechele.webp";
 			<div>
 				{node.name && <h3>{node.name}</h3>}
 				{node.role && <p>{node.role}</p>}
+				{node.bio && <p>{node.bio}</p>}
 				{node.linkUrl && (
-					<p><a class="text-link" href={node.linkUrl}>{node.linkText || "View profile →"}</a></p>
+					<a class="button button--secondary" href={node.linkUrl}>
+						{node.linkText || "Full profile"}
+					</a>
 				)}
 			</div>
 		</div>

@@ -1,130 +1,297 @@
-import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight, Lock, FileText } from 'lucide-react';
-import InstitutionalAccessModal from './InstitutionalAccessModal';
+import React, { useState, useEffect } from "react";
+import InstitutionalAccessModal from "./InstitutionalAccessModal";
 
-export default function SiteChrome() {
-  const [isNavOpen, setIsNavOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [isAccessModalOpen, setIsAccessModalOpen] = useState(false);
+interface SiteChromeProps {
+	currentPath?: string;
+}
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+const WHAT_WE_DO_LINKS = [
+	{
+		href: "/what-we-do",
+		label: "Overview",
+		desc: "Explore ALTIX services and capabilities.",
+	},
+	{
+		href: "/case-readiness",
+		label: "Case Readiness",
+		desc: "Prepare a funder-ready legal asset.",
+	},
+	{
+		href: "/litigation-funding",
+		label: "Litigation Funding",
+		desc: "Coordinate selected matters with professional capital.",
+	},
+	{
+		href: "/global-asset-recovery",
+		label: "Global Asset Recovery",
+		desc: "Coordinate legal, forensic and recovery workstreams.",
+	},
+	{
+		href: "/forensic-intelligence",
+		label: "Forensic Intelligence",
+		desc: "Strengthen diligence, evidence and collectability.",
+	},
+	{
+		href: "/case-administration",
+		label: "Case Administration",
+		desc: "Support budgets, milestones and reporting.",
+	},
+];
 
-  useEffect(() => {
-    const handleOpenAccess = () => {
-      setIsAccessModalOpen(true);
-    };
-    window.addEventListener('altix:open-access', handleOpenAccess);
-    return () => window.removeEventListener('altix:open-access', handleOpenAccess);
-  }, []);
+const WHO_WE_WORK_WITH_LINKS = [
+	{
+		href: "/who-we-work-with",
+		label: "Overview",
+		desc: "Four audience pathways in one controlled process.",
+	},
+	{
+		href: "/claimants-and-businesses",
+		label: "Claimants & Businesses",
+		desc: "Prepare significant legal and recovery matters.",
+	},
+	{
+		href: "/law-firms",
+		label: "Law Firms",
+		desc: "Turn suitable matters into funder-ready applications.",
+	},
+	{
+		href: "/funding-participants",
+		label: "Funding Participants",
+		desc: "Request controlled access to selected opportunities.",
+	},
+	{
+		href: "/forensic-experts",
+		label: "Forensic Experts",
+		desc: "Support evidence, tracing and recovery.",
+	},
+	{
+		href: "/expert-network",
+		label: "Professional Network",
+		desc: "Apply to be considered for relevant matters.",
+	},
+];
 
-  const openAccess = () => {
-    setIsAccessModalOpen(true);
-  };
+export default function SiteChrome({ currentPath = "/" }: SiteChromeProps) {
+	const [isNavOpen, setIsNavOpen] = useState(false);
+	const [isScrolled, setIsScrolled] = useState(false);
+	const [openMenu, setOpenMenu] = useState<"what" | "who" | null>(null);
+	const [isAccessModalOpen, setIsAccessModalOpen] = useState(false);
 
-  return (
-    <>
-      <header className={`site-header ${scrolled ? 'shadow-md border-slate-200' : ''}`}>
-        <div className="container header-inner">
-          <a className="flex items-center shrink-0" href="/" aria-label="ALTIX home">
-            <img
-              src="/assets/img/logo.png"
-              alt="ALTIX"
-              className="h-9 sm:h-10 w-auto max-w-[190px] object-contain object-left"
-            />
-          </a>
+	const normalizedPath = currentPath.replace(/\/$/, "") || "/";
 
-          {/* Mobile Toggle Button */}
-          <button
-            className="menu-toggle"
-            type="button"
-            aria-expanded={isNavOpen}
-            aria-controls="primary-nav"
-            onClick={() => setIsNavOpen(!isNavOpen)}
-          >
-            {isNavOpen ? <X className="w-6 h-6 text-slate-800" /> : <Menu className="w-6 h-6 text-slate-800" />}
-            <span className="sr-only">Menu</span>
-          </button>
+	useEffect(() => {
+		const onScroll = () => setIsScrolled(window.scrollY > 36);
+		onScroll();
+		window.addEventListener("scroll", onScroll, { passive: true });
+		return () => window.removeEventListener("scroll", onScroll);
+	}, []);
 
-          {/* Primary Navigation Links */}
-          <nav className={`primary-nav ${isNavOpen ? 'is-open' : ''}`} id="primary-nav" aria-label="Primary navigation">
-            <a href="/what-we-do" onClick={() => setIsNavOpen(false)}>
-              What we do
-            </a>
-            <a href="/how-it-works" onClick={() => setIsNavOpen(false)}>
-              How it works
-            </a>
-            <a href="/who-we-work-with" onClick={() => setIsNavOpen(false)}>
-              Who we work with
-            </a>
-            <a href="/expert-network" onClick={() => setIsNavOpen(false)}>
-              Professional Network
-            </a>
-            <a href="/insights" onClick={() => setIsNavOpen(false)}>
-              Insights
-            </a>
-            <a href="/about" onClick={() => setIsNavOpen(false)}>
-              About
-            </a>
+	useEffect(() => {
+		document.body.classList.toggle("nav-open", isNavOpen);
+		return () => {
+			document.body.classList.remove("nav-open");
+		};
+	}, [isNavOpen]);
 
-            {/* Mobile Action Buttons inside drawer */}
-            <div className="flex flex-col gap-2 pt-4 border-t border-slate-200 lg:hidden">
-              <button
-                type="button"
-                onClick={() => {
-                  setIsNavOpen(false);
-                  openAccess();
-                }}
-                className="button button--secondary button--sm w-full"
-              >
-                <Lock className="w-3.5 h-3.5" />
-                Institutional access
-              </button>
-              <a
-                href="https://platform.altix.exchange/"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setIsNavOpen(false)}
-                className="button button--sm w-full"
-              >
-                <FileText className="w-3.5 h-3.5" />
-                Submit a case
-              </a>
-            </div>
-          </nav>
+	useEffect(() => {
+		const onKeyDown = (e: KeyboardEvent) => {
+			if (e.key === "Escape") {
+				setIsNavOpen(false);
+				setOpenMenu(null);
+			}
+		};
+		const onOpenAccess = () => setIsAccessModalOpen(true);
 
-          {/* Desktop Header Actions */}
-          <div className="header-actions">
-            <button
-              type="button"
-              onClick={openAccess}
-              className="button button--secondary button--sm"
-            >
-              <Lock className="w-3.5 h-3.5 text-slate-600" />
-              Institutional access
-            </button>
-            <a
-              href="https://platform.altix.exchange/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="button button--sm"
-            >
-              Submit a case
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
-          </div>
-        </div>
-      </header>
+		document.addEventListener("keydown", onKeyDown);
+		window.addEventListener("altix:open-access", onOpenAccess);
+		return () => {
+			document.removeEventListener("keydown", onKeyDown);
+			window.removeEventListener("altix:open-access", onOpenAccess);
+		};
+	}, []);
 
-      <InstitutionalAccessModal
-        isOpen={isAccessModalOpen}
-        onClose={() => setIsAccessModalOpen(false)}
-      />
-    </>
-  );
+	const closeAll = () => {
+		setIsNavOpen(false);
+		setOpenMenu(null);
+	};
+
+	const toggleDropdown = (key: "what" | "who") => {
+		setOpenMenu((prev) => (prev === key ? null : key));
+	};
+
+	return (
+		<>
+			<header className={`site-header${isScrolled ? " is-scrolled" : ""}`}>
+				<div className="container header-inner">
+					<a aria-label="ALTIX home" className="logo" href="/" onClick={closeAll}>
+						<svg aria-label="ALTIX" className="brand-mark" role="img" viewBox="0 0 180 46">
+							<text className="brand-word" fill="currentColor" fontSize="39" x="1" y="34">
+								ALTIX
+							</text>
+							<path
+								d="M116 39c20-5 35-15 49-31"
+								fill="none"
+								stroke="currentColor"
+								strokeLinecap="round"
+								strokeWidth="3.7"
+							/>
+							<path
+								d="m158 6 12-2-4 12"
+								fill="none"
+								stroke="currentColor"
+								strokeLinecap="round"
+								strokeLinejoin="round"
+								strokeWidth="3.7"
+							/>
+						</svg>
+					</a>
+
+					<button
+						aria-controls="primary-nav"
+						aria-expanded={isNavOpen}
+						className="menu-toggle"
+						type="button"
+						onClick={() => {
+							setIsNavOpen((prev) => {
+								if (prev) setOpenMenu(null);
+								return !prev;
+							});
+						}}
+					>
+						<span />
+						<span />
+						<span />
+						<span className="sr-only">Menu</span>
+					</button>
+
+					<nav
+						aria-label="Primary navigation"
+						className={`primary-nav${isNavOpen ? " is-open" : ""}`}
+						id="primary-nav"
+					>
+						<div className={`nav-item${openMenu === "what" ? " is-open" : ""}`}>
+							<button
+								aria-expanded={openMenu === "what"}
+								className="nav-trigger"
+								type="button"
+								onClick={() => toggleDropdown("what")}
+							>
+								What We Do{" "}
+								<svg viewBox="0 0 12 12">
+									<path d="m2 4 4 4 4-4" />
+								</svg>
+							</button>
+							<div className="nav-menu">
+								{WHAT_WE_DO_LINKS.map((item) => (
+									<a
+										key={item.href}
+										href={item.href}
+										aria-current={normalizedPath === item.href ? "page" : undefined}
+										onClick={closeAll}
+									>
+										{item.label}
+										<span>{item.desc}</span>
+									</a>
+								))}
+							</div>
+						</div>
+
+						<a
+							href="/how-it-works"
+							aria-current={normalizedPath === "/how-it-works" ? "page" : undefined}
+							onClick={closeAll}
+						>
+							How It Works
+						</a>
+
+						<div className={`nav-item${openMenu === "who" ? " is-open" : ""}`}>
+							<button
+								aria-expanded={openMenu === "who"}
+								className="nav-trigger"
+								type="button"
+								onClick={() => toggleDropdown("who")}
+							>
+								Who We Work With{" "}
+								<svg viewBox="0 0 12 12">
+									<path d="m2 4 4 4 4-4" />
+								</svg>
+							</button>
+							<div className="nav-menu">
+								{WHO_WE_WORK_WITH_LINKS.map((item) => (
+									<a
+										key={item.href}
+										href={item.href}
+										aria-current={normalizedPath === item.href ? "page" : undefined}
+										onClick={closeAll}
+									>
+										{item.label}
+										<span>{item.desc}</span>
+									</a>
+								))}
+							</div>
+						</div>
+
+						<a
+							href="/insights"
+							aria-current={
+								normalizedPath === "/insights" || normalizedPath.startsWith("/insights/")
+									? "page"
+									: undefined
+							}
+							onClick={closeAll}
+						>
+							Insights
+						</a>
+
+						<a
+							href="/about"
+							aria-current={
+								normalizedPath === "/about" || normalizedPath.startsWith("/about/")
+									? "page"
+									: undefined
+							}
+							onClick={closeAll}
+						>
+							About
+						</a>
+
+						<a
+							href="/contact"
+							aria-current={normalizedPath === "/contact" ? "page" : undefined}
+							onClick={closeAll}
+						>
+							Contact
+						</a>
+
+						{/* Mobile drawer CTA */}
+						<div className="nav-mobile-cta">
+							<a className="button" href="/submit-a-matter" onClick={closeAll}>
+								Submit a Matter →
+							</a>
+						</div>
+					</nav>
+
+					<div className="header-actions">
+						<a className="button button--sm" href="/submit-a-matter">
+							Submit a Matter →
+						</a>
+						<a
+							className="button button--platform"
+							href="https://platform.altix.exchange/"
+							rel="noopener noreferrer"
+							target="_blank"
+						>
+							<strong>Browse Platform →</strong>
+							<small>platform.altix.exchange</small>
+						</a>
+					</div>
+				</div>
+			</header>
+
+			<InstitutionalAccessModal
+				isOpen={isAccessModalOpen}
+				onClose={() => setIsAccessModalOpen(false)}
+			/>
+		</>
+	);
 }

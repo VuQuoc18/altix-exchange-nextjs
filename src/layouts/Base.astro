@@ -11,12 +11,14 @@ interface Props {
 	title?: string;
 	description?: string;
 	image?: string;
+	bodyClass?: string;
 }
 
-const { title, description, image } = Astro.props;
+const { title, description, image, bodyClass = "inner-page" } = Astro.props;
 
 const defaultTitle = "ALTIX Exchange | Litigation Finance & Global Asset Recovery";
-const defaultDescription = "ALTIX prepares selected legal and recovery matters for professional funding through structured assessment, evidence organization, collectability analysis and controlled investor access.";
+const defaultDescription =
+	"ALTIX prepares selected legal and recovery matters for professional funding through structured assessment, evidence organization, collectability analysis and controlled capital access.";
 
 let settings;
 try {
@@ -28,6 +30,7 @@ try {
 const siteTitle = settings?.title || defaultTitle;
 const fullTitle = title ? (title.includes("ALTIX") ? title : `${title} | ALTIX Exchange`) : siteTitle;
 const fullDescription = description || settings?.tagline || defaultDescription;
+const ogImage = image || "https://altix.exchange/assets/img/og-home.webp";
 
 const pageCtx = createPublicPageContext({
 	Astro,
@@ -37,8 +40,8 @@ const pageCtx = createPublicPageContext({
 	pageTitle: title ?? siteTitle,
 	description: fullDescription,
 	canonical: Astro.url.href,
-	image,
-	seo: { ogImage: image },
+	image: ogImage,
+	seo: { ogImage },
 	siteName: "ALTIX Exchange",
 });
 
@@ -67,22 +70,223 @@ const jsonLd = {
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<meta name="theme-color" content="#17192b" />
-		<link rel="icon" type="image/png" href="/assets/img/favicon.png?v=4" />
-		<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=4" />
+		<meta name="theme-color" content="#171A2E" />
+		<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+		<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&display=swap"
+			rel="stylesheet"
+		/>
+		<script is:inline>
+			if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+				document.documentElement.classList.add("js-motion");
+			}
+		</script>
 		<script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
 		<title>{fullTitle}</title>
 		<EmDashHead page={pageCtx} />
 	</head>
-	<body>
-		<a class="skip-link" href="#main">
-			Skip to content
-		</a>
+	<body class={bodyClass}>
+		<div class="scroll-progress" id="scroll-progress" aria-hidden="true" />
+		<a class="skip-link" href="#main">Skip to content</a>
+
+		{/* Global ALTIX Redesign 2026 SVG Icon Sprite */}
+		<svg aria-hidden="true" class="sr-only" height="0" width="0">
+			<symbol id="i-folder" viewBox="0 0 24 24">
+				<path d="M3 6.5h6l2 2h10v9.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6.5Z" />
+				<path d="M3 10h18" />
+			</symbol>
+			<symbol id="i-bars" viewBox="0 0 24 24">
+				<path d="M4 20V10h4v10H4Zm6 0V4h4v16h-4Zm6 0v-7h4v7h-4Z" />
+			</symbol>
+			<symbol id="i-layers" viewBox="0 0 24 24">
+				<path d="m12 3 9 5-9 5-9-5 9-5Z" />
+				<path d="m3 12 9 5 9-5M3 16l9 5 9-5" />
+			</symbol>
+			<symbol id="i-clipboard" viewBox="0 0 24 24">
+				<rect height="17" rx="2" width="14" x="5" y="4" />
+				<path d="M9 4.5V3h6v1.5M8 10h8M8 14h5" />
+			</symbol>
+			<symbol id="i-globe" viewBox="0 0 24 24">
+				<circle cx="12" cy="12" r="9" />
+				<path d="M3 12h18M12 3c3 3 4 6 4 9s-1 6-4 9c-3-3-4-6-4-9s1-6 4-9Z" />
+			</symbol>
+			<symbol id="i-search" viewBox="0 0 24 24">
+				<circle cx="11" cy="11" r="7" />
+				<path d="m16 16 5 5" />
+			</symbol>
+			<symbol id="i-lock" viewBox="0 0 24 24">
+				<rect height="11" rx="2" width="16" x="4" y="10" />
+				<path d="M8 10V7a4 4 0 0 1 8 0v3" />
+			</symbol>
+			<symbol id="i-users" viewBox="0 0 24 24">
+				<path d="M8 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM16 12a3 3 0 1 0 0-6" />
+				<path d="M2 21v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2M15 15h1a5 5 0 0 1 5 5v1" />
+			</symbol>
+			<symbol id="i-scales" viewBox="0 0 24 24">
+				<path d="M12 3v18M5 6h14M6 6l-3 6h6L6 6Zm12 0-3 6h6l-3-6ZM8 21h8" />
+			</symbol>
+			<symbol id="i-coins" viewBox="0 0 24 24">
+				<ellipse cx="12" cy="6" rx="8" ry="3" />
+				<path d="M4 6v5c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 11v5c0 1.7 3.6 3 8 3s8-1.3 8-3v-5" />
+			</symbol>
+			<symbol id="i-fingerprint" viewBox="0 0 24 24">
+				<path d="M12 3a8 8 0 0 0-8 8M20 11a8 8 0 0 0-8-8M7 21c2-3 3-6 3-10a2 2 0 1 1 4 0c0 5-1 8-3 11M4 16c1-2 2-4 2-6M18 21c1-3 2-6 1-11" />
+			</symbol>
+			<symbol id="i-document" viewBox="0 0 24 24">
+				<path d="M6 2h8l4 4v16H6V2Z" />
+				<path d="M14 2v5h5M9 12h6M9 16h6" />
+			</symbol>
+			<symbol id="i-network" viewBox="0 0 24 24">
+				<circle cx="12" cy="5" r="2" />
+				<circle cx="5" cy="18" r="2" />
+				<circle cx="19" cy="18" r="2" />
+				<path d="m11 7-5 9M13 7l5 9M7 18h10" />
+			</symbol>
+			<symbol id="i-gear" viewBox="0 0 24 24">
+				<circle cx="12" cy="12" r="3" />
+				<path d="M19 13.5v-3l2-1-2-3-2 1.2a8 8 0 0 0-2.6-1.5L14 4h-4l-.4 2.2A8 8 0 0 0 7 7.7L5 6.5l-2 3 2 1v3l-2 1 2 3 2-1.2a8 8 0 0 0 2.6 1.5L10 20h4l.4-2.2a8 8 0 0 0 2.6-1.5l2 1.2 2-3-2-1Z" />
+			</symbol>
+			<symbol id="i-shield" viewBox="0 0 24 24">
+				<path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3Z" />
+				<path d="m8.5 12 2.2 2.2 4.8-5" />
+			</symbol>
+			<symbol id="i-target" viewBox="0 0 24 24">
+				<circle cx="12" cy="12" r="8" />
+				<circle cx="12" cy="12" r="3" />
+				<path d="m15 9 6-6M17 3h4v4" />
+			</symbol>
+		</svg>
+
 		<UtilityBar />
-		<SiteChrome client:load />
+		<SiteChrome client:load currentPath={Astro.url.pathname} />
 		<main id="main">
 			<slot />
 		</main>
 		<Footer />
+		<script is:inline>
+			(() => {
+				const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+				// 1. Hairline scroll progress bar
+				const bar = document.getElementById("scroll-progress");
+				if (bar) {
+					let ticking = false;
+					const updateProgress = () => {
+						const scrollTop = window.scrollY || document.documentElement.scrollTop;
+						const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+						const ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+						bar.style.transform = `scaleX(${ratio})`;
+						bar.classList.toggle("is-visible", scrollTop > 40);
+						ticking = false;
+					};
+					window.addEventListener(
+						"scroll",
+						() => {
+							if (!ticking) {
+								ticking = true;
+								requestAnimationFrame(updateProgress);
+							}
+						},
+						{ passive: true },
+					);
+					updateProgress();
+				}
+
+				if (reduced) return;
+
+				// 2. Progressive scroll-triggered staggered reveals across all pages
+				const staggerGroups = [
+					".ecosystem-grid .audience-mini",
+					".services-grid .service-card",
+					".process-timeline .process-step",
+					".assessment-grid .assessment-card",
+					".insights-grid .insight-card",
+					".article-grid .article-card",
+					".card-grid .card",
+					".check-grid li",
+					".process li",
+					".roadmap article",
+				];
+				const singleSelectors = [
+					".ecosystem-title",
+					".section-title",
+					".section-head",
+					".process-timeline",
+					".platform-banner",
+					".final-cta__inner",
+					".leadership-feature",
+					".bio-grid",
+					".split",
+					".form",
+					".faq",
+					".callout",
+					".article-disclaimer",
+				];
+
+				const allTargets = new Set();
+
+				singleSelectors.forEach((sel) => {
+					document.querySelectorAll(sel).forEach((el) => {
+						el.classList.add("reveal");
+						allTargets.add(el);
+					});
+				});
+
+				staggerGroups.forEach((sel) => {
+					const items = document.querySelectorAll(sel);
+					items.forEach((el, idx) => {
+						el.classList.add("reveal");
+						const stepDelay = sel.includes("process-step") ? 85 : 70;
+						el.style.setProperty("--reveal-delay", `${Math.min(idx * stepDelay, 520)}ms`);
+						allTargets.add(el);
+					});
+				});
+
+				if ("IntersectionObserver" in window) {
+					const io = new IntersectionObserver(
+						(entries) => {
+							entries.forEach((entry) => {
+								if (entry.isIntersecting) {
+									entry.target.classList.add("is-visible");
+									io.unobserve(entry.target);
+								}
+							});
+						},
+						{ rootMargin: "0px 0px -55px 0px", threshold: 0.06 },
+					);
+
+					allTargets.forEach((el) => {
+						const rect = el.getBoundingClientRect();
+						if (rect.top < window.innerHeight * 0.92) {
+							el.classList.add("is-visible");
+						} else {
+							io.observe(el);
+						}
+					});
+				} else {
+					allTargets.forEach((el) => el.classList.add("is-visible"));
+				}
+
+				// 3. Subtle 3D tilt on Platform Showcase laptop
+				document.querySelectorAll(".platform-banner").forEach((banner) => {
+					const laptop = banner.querySelector(".laptop");
+					if (!laptop) return;
+					banner.addEventListener("pointermove", (e) => {
+						const rect = banner.getBoundingClientRect();
+						const nx = (e.clientX - rect.left) / rect.width - 0.5;
+						const ny = (e.clientY - rect.top) / rect.height - 0.5;
+						laptop.style.setProperty("--tilt-x", `${(nx * 8).toFixed(2)}deg`);
+						laptop.style.setProperty("--tilt-y", `${(-ny * 5).toFixed(2)}deg`);
+					});
+					banner.addEventListener("pointerleave", () => {
+						laptop.style.setProperty("--tilt-x", "0deg");
+						laptop.style.setProperty("--tilt-y", "0deg");
+					});
+				});
+			})();
+		</script>
 	</body>
 </html>

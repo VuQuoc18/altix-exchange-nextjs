@@ -1,0 +1,49 @@
+---
+interface Props {
+	node: {
+		title?: string;
+		body?: string;
+		buttonLabel?: string;
+		buttonUrl?: string;
+		screenshotUrl?: string;
+	};
+}
+
+const { node } = Astro.props;
+
+const title = node.title || "Explore the ALTIX platform.";
+const body =
+	node.body ||
+	"Access the ALTIX platform for structured case profiles, professional workflows and permission-based engagement with suitable legal and recovery opportunities.";
+const buttonLabel = node.buttonLabel || "Go to platform.altix.exchange →";
+const buttonUrl = node.buttonUrl || "https://platform.altix.exchange/";
+const screenshotUrl = node.screenshotUrl || "/assets/img/platform-dashboard.webp";
+const isExternal = /^https?:\/\//i.test(buttonUrl);
+---
+
+<section aria-labelledby="platform-title" class="home-section home-section--white">
+	<div class="container">
+		<div class="platform-banner">
+			<div class="platform-banner__copy">
+				<h2 id="platform-title">{title}</h2>
+				<p>{body}</p>
+				<a
+					class="button"
+					href={buttonUrl}
+					rel={isExternal ? "noopener noreferrer" : undefined}
+					target={isExternal ? "_blank" : undefined}
+				>
+					{buttonLabel}
+				</a>
+			</div>
+			<div aria-hidden="true" class="platform-banner__visual">
+				<div class="laptop">
+					<div class="laptop-screen">
+						<img alt="" src={screenshotUrl} loading="lazy" />
+					</div>
+					<div class="laptop-base" />
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
