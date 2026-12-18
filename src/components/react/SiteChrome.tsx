@@ -124,26 +124,7 @@ export default function SiteChrome({ currentPath = "/" }: SiteChromeProps) {
 			<header className={`site-header${isScrolled ? " is-scrolled" : ""}`}>
 				<div className="container header-inner">
 					<a aria-label="ALTIX home" className="logo" href="/" onClick={closeAll}>
-						<svg aria-label="ALTIX" className="brand-mark" role="img" viewBox="0 0 180 46">
-							<text className="brand-word" fill="currentColor" fontSize="39" x="1" y="34">
-								ALTIX
-							</text>
-							<path
-								d="M116 39c20-5 35-15 49-31"
-								fill="none"
-								stroke="currentColor"
-								strokeLinecap="round"
-								strokeWidth="3.7"
-							/>
-							<path
-								d="m158 6 12-2-4 12"
-								fill="none"
-								stroke="currentColor"
-								strokeLinecap="round"
-								strokeLinejoin="round"
-								strokeWidth="3.7"
-							/>
-						</svg>
+						<img alt="ALTIX" className="brand-mark" decoding="async" height={215} src="/assets/img/altix-logo.webp" width={600} />
 					</a>
 
 					<button

@@ -135,9 +135,9 @@ button {
   color: #fff;
 }
 .brand-mark {
+  display: block;
   width: 142px;
   height: auto;
-  overflow: visible;
 }
 .brand-mark .brand-word {
   font-family: 'Poppins', Arial, sans-serif;
